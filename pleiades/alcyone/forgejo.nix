@@ -22,7 +22,7 @@ in
           "forge.${domain.apex}" = "http://localhost"; # pointing to nginx
           "ssh.${domain.apex}" = "ssh://localhost:${toString var.sshPort}";
         };
-        
+
       };
     };
 
@@ -55,6 +55,12 @@ in
         };
         policy = {
           extraBots = [
+            # special permission: allow bypass for fetching raw files on anything under "host" branch
+            {
+              name = "allow-raw-host-branch";
+              action = "ALLOW";
+              path_regex = "^/[^/]+/[^/]+/raw/branch/host/.*$";
+            }
             {
               name = "allow-git-smart-http";
               action = "ALLOW";
@@ -99,9 +105,9 @@ in
       lfs.enable = true; # by default, large files go to {stateDir}/data/lfs
       settings = {
         server = {
-          DOMAIN = "forge.${domain.apex}"; 
+          DOMAIN = "forge.${domain.apex}";
           ROOT_URL = "https://${forgejoSrv.DOMAIN}/";
-          HTTP_PORT = var.port; 
+          HTTP_PORT = var.port;
 
           # NOTE: ssh over cloudflare tunnels doesnt work natively
           SSH_DOMAIN = "ssh.${domain.apex}";
