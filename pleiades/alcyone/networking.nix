@@ -143,10 +143,10 @@ in
     avahi = {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        domain = true;
-        addresses = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-domain = true;
+        publish-addresses = true;
       };
     };
   };

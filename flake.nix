@@ -23,6 +23,7 @@
     }@inputs:
     {
       nixosConfigurations.rpi4 = nixos-raspberrypi.lib.nixosSystem {
+        nixpkgs = nixpkgs; # use NixOS's nixpkgs instead of nixos-raspberrypi's
         specialArgs = {
           inherit inputs;
           pubkeys = (import ./constants/pubkeys.nix).pleiades;
