@@ -20,15 +20,14 @@
       nixpkgs,
       nixos-raspberrypi,
       ...
-    } @ inputs:
+    }@inputs:
     {
       nixosConfigurations.rpi4 = nixos-raspberrypi.lib.nixosSystem {
-        specialArgs = { 
-          inherit inputs; 
+        specialArgs = {
+          inherit inputs;
           pubkeys = (import ./constants/pubkeys.nix).pleiades;
-          constants = (import ./constants).pleiades;
           domain = import ./constants/domain.nix;
-          };
+        };
         modules = [
           ./modules/rpi4
           ./pleiades/alcyone

@@ -1,15 +1,14 @@
 {
   lib,
   config,
-  constants,
   domain,
   ...
 }:
 let
   forgejoSrv = config.services.forgejo.settings.server;
 
-  drive = constants.alcyone.drive;
-  var = constants.alcyone.forgejo;
+  drive = import ./constants/drive.nix;
+  constants = import ./constants/forgejo.nix;
 in
 {
   services = {
@@ -20,7 +19,7 @@ in
         default = "http_status:404";
         ingress = {
           "forge.${domain.apex}" = "http://localhost"; # pointing to nginx
-          "ssh.${domain.apex}" = "ssh://localhost:${toString var.sshPort}";
+          "ssh.${domain.apex}" = "ssh://localhost:${toString constants.sshPort}";
         };
 
       };
@@ -38,7 +37,7 @@ in
           }
         ];
         locations."/" = {
-          proxyPass = "http://localhost:${toString var.anubisPort}";
+          proxyPass = "http://localhost:${toString constants.anubisPort}";
         };
       };
     };
@@ -48,7 +47,7 @@ in
         enable = true;
         settings = {
           BIND_NETWORK = "tcp";
-          BIND = "localhost:${toString var.anubisPort}";
+          BIND = "localhost:${toString constants.anubisPort}";
           TARGET = "http://localhost:${toString forgejoSrv.HTTP_PORT}";
           CUSTOM_REAL_IP_HEADER = "CF-Connecting-IP"; # using with cloudflare tunnel
           COOKIE_EXPIRATION_TIME = "12h";
@@ -107,11 +106,11 @@ in
         server = {
           DOMAIN = "forge.${domain.apex}";
           ROOT_URL = "https://${forgejoSrv.DOMAIN}/";
-          HTTP_PORT = var.port;
+          HTTP_PORT = constants.port;
 
           # NOTE: ssh over cloudflare tunnels doesnt work natively
           SSH_DOMAIN = "ssh.${domain.apex}";
-          SSH_LISTEN_PORT = var.sshPort;
+          SSH_LISTEN_PORT = constants.sshPort;
           START_SSH_SERVER = true;
 
           LANDING_PAGE = "explore";

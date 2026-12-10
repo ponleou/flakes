@@ -1,11 +1,11 @@
-{ config, constants, ... }:
+{ config, ... }:
 let
-  var = constants.alcyone.drive;
+  constants = import ./constants/drive.nix;
 in
 {
   fileSystems = {
-    "/${var.root}/${var.main}" = {
-      device = "/dev/disk/by-label/${var.main}";
+    "/${constants.root}/${constants.main}" = {
+      device = "/dev/disk/by-label/${constants.main}";
       fsType = "ext4";
       options = [
         "nofail"
@@ -14,8 +14,8 @@ in
       ];
     };
 
-    "/${var.root}/${var.storage}" = {
-      device = "/dev/disk/by-label/${var.storage}";
+    "/${constants.root}/${constants.storage}" = {
+      device = "/dev/disk/by-label/${constants.storage}";
       fsType = "ntfs";
       options = [
         "nofail"

@@ -1,11 +1,10 @@
 {
   lib,
   pkgs,
-  constants,
   ...
 }:
 let
-  networking = constants.alcyone.networking;
+  constants = import ./constants/networking.nix;
 in
 {
   environment.systemPackages = with pkgs; [
@@ -15,18 +14,18 @@ in
 
   # creating a wifi wireless repeater (STA/AP)
   systemd.services = {
-    "create-${networking.apInterface}-interface" = {
-      description = "Create virtual AP interface for ${networking.staInterface}";
-      requires = [ "sys-subsystem-net-devices-${networking.staInterface}.device" ];
-      after = [ "sys-subsystem-net-devices-${networking.staInterface}.device" ];
+    "create-${constants.apInterface}-interface" = {
+      description = "Create virtual AP interface for ${constants.staInterface}";
+      requires = [ "sys-subsystem-net-devices-${constants.staInterface}.device" ];
+      after = [ "sys-subsystem-net-devices-${constants.staInterface}.device" ];
       before = [ "NetworkManager.service" ];
       wantedBy = [ "multi-user.target" ];
 
-      unitConfig.ConditionPathExists = "!/sys/class/net/${networking.apInterface}";
+      unitConfig.ConditionPathExists = "!/sys/class/net/${constants.apInterface}";
 
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = "${pkgs.iw}/bin/iw dev ${networking.staInterface} interface add ${networking.apInterface} type managed addr ${networking.apMacAddress}";
+        ExecStart = "${pkgs.iw}/bin/iw dev ${constants.staInterface} interface add ${constants.apInterface} type managed addr ${constants.apMacAddress}";
       };
     };
 
@@ -46,7 +45,7 @@ in
     hostapd = {
       enable = true;
 
-      radios.${networking.apInterface} = {
+      radios.${constants.apInterface} = {
         band = "5g";
         # NOTE: the current wifi adapter cannot do sta/ap with sta and ap on different channels
         channel = 36; # or 149 (with 80 MHz width)
@@ -90,7 +89,7 @@ in
           operatingChannelWidth = "80";
         };
 
-        networks.${networking.apInterface} = {
+        networks.${constants.apInterface} = {
           ssid = "Skyfi-rpi";
           authentication = {
             mode = "wpa2-sha256";
@@ -123,13 +122,13 @@ in
       enable = true;
       settings = {
         interface = [
-          "${networking.apInterface}"
-          "${networking.ethInterface}"
+          "${constants.apInterface}"
+          "${constants.ethInterface}"
         ];
         domain-needed = true;
         dhcp-range = [
-          "interface:${networking.apInterface},10.1.2.50,10.1.2.254,255.255.255.0,12h"
-          "interface:${networking.ethInterface},10.1.1.50,10.1.1.254,255.255.255.0,12h"
+          "interface:${constants.apInterface},10.1.2.50,10.1.2.254,255.255.255.0,12h"
+          "interface:${constants.ethInterface},10.1.1.50,10.1.1.254,255.255.255.0,12h"
         ];
 
         no-resolv = true; # resolv has the dns server from dhcp
@@ -156,8 +155,8 @@ in
     networkmanager = {
       enable = true;
       unmanaged = [
-        "interface-name:${networking.apInterface}"
-        "interface-name:${networking.ethInterface}"
+        "interface-name:${constants.apInterface}"
+        "interface-name:${constants.ethInterface}"
         "interface-name:wlan0"
       ];
 
@@ -168,10 +167,10 @@ in
     firewall = {
       enable = true;
       trustedInterfaces = [
-        "${networking.ethInterface}"
-        "${networking.apInterface}"
+        "${constants.ethInterface}"
+        "${constants.apInterface}"
       ];
-      interfaces.${networking.staInterface} = {
+      interfaces.${constants.staInterface} = {
         allowedTCPPorts = [
           22
           53
@@ -186,23 +185,23 @@ in
 
     nat = {
       enable = true;
-      externalInterface = "${networking.staInterface}";
+      externalInterface = "${constants.staInterface}";
       internalInterfaces = [
-        "${networking.ethInterface}"
-        "${networking.apInterface}"
+        "${constants.ethInterface}"
+        "${constants.apInterface}"
       ];
     };
 
     # assigning interfaces static ip
     interfaces = {
-      ${networking.ethInterface}.ipv4.addresses = [
+      ${constants.ethInterface}.ipv4.addresses = [
         {
           address = "10.1.1.1";
           prefixLength = 24;
         }
       ];
 
-      ${networking.apInterface}.ipv4.addresses = [
+      ${constants.apInterface}.ipv4.addresses = [
         {
           address = "10.1.2.1";
           prefixLength = 24;
