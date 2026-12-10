@@ -1,6 +1,10 @@
 { pubkeys, ... }:
+let
+  constants = import ./constants/users.nix;
+  admin = constants.admin;
+in
 {
-  users.users.star = {
+  users.${admin.group}.${admin.name} = {
     isNormalUser = true;
     extraGroups = [
       "networkmanager"
@@ -12,6 +16,6 @@
       pubkeys.alcyone
     ];
     initialPassword = "";
-    uid = 1003; # pinned cus mounted ntfs drives in drive.nix
+    uid = admin.uid; # pinned cus mounted ntfs drives in drive.nix
   };
 }

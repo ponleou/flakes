@@ -6,6 +6,7 @@
     ./drive.nix
     ./forgejo.nix
     ./misc.nix
+    ./smb.nix
   ];
 
   networking.hostName = "alcyone";
