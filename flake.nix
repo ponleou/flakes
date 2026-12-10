@@ -11,7 +11,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
   };
 
@@ -31,7 +31,7 @@
         modules = [
           ./modules/rpi4
           ./pleiades/alcyone
-          { system.stateVersion = "26.05"; }
+          { system.stateVersion = "26.11"; }
         ];
       };
     };
