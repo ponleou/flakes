@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   config,
   domain,
   ...
@@ -109,7 +110,11 @@ in
           HTTP_PORT = constants.port;
 
           # NOTE: ssh over cloudflare tunnels doesnt work natively
-          SSH_DOMAIN = "ssh.${domain.apex}";
+          # add:
+          # Host forge.ponleou.cc
+          #    HostName ssh.ponleou.cc
+          #    ProxyCommand /usr/bin/cloudflared access ssh --hostname %h
+          # to .ssh/config on client
           SSH_LISTEN_PORT = constants.sshPort;
           START_SSH_SERVER = true;
 
@@ -125,6 +130,12 @@ in
           THEMES = "catppuccin-rosewater-auto,catppuccin-flamingo-auto,catppuccin-pink-auto,catppuccin-mauve-auto,catppuccin-red-auto,catppuccin-maroon-auto,catppuccin-peach-auto,catppuccin-yellow-auto,catppuccin-green-auto,catppuccin-teal-auto,catppuccin-sky-auto,catppuccin-sapphire-auto,catppuccin-blue-auto,catppuccin-lavender-auto";
         };
       };
+    };
+
+    # pin postgresql to v17 (what forgejo initially uses when first deployed, too lazy to migrate to newer version)
+    postgresql = {
+      enable = true;
+      package = pkgs.postgresql_17;
     };
   };
 
