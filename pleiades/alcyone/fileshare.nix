@@ -40,7 +40,7 @@ in
     copyparty = {
       enable = true;
       user = "copyparty";
-      group = "copyparty";
+      group = groups.store.name;
       settings = {
         i = "127.0.0.1";
         p = constants.copypartyPort;
@@ -107,9 +107,4 @@ in
       };
     };
   };
-
-  # copyparty needs access to /media/store
-  systemd.services.copyparty.serviceConfig.SupplementaryGroups = [
-    groups.store.name
-  ];
 }
