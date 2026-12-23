@@ -27,7 +27,6 @@
         specialArgs = {
           inherit inputs;
           pubkeys = (import ./constants/pubkeys.nix).pleiades;
-          domain = import ./constants/domain.nix;
         };
         modules = [
           ./modules/rpi4

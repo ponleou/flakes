@@ -4,8 +4,10 @@
     ./users.nix
     ./networking.nix
     ./drive.nix
-    ./forgejo.nix
     ./misc.nix
+    # depends on cloudflared tunnels
+    ./cloudflared.nix
+    ./forgejo.nix
     ./smb.nix
   ];
 

@@ -2,27 +2,23 @@
   lib,
   pkgs,
   config,
-  domain,
   ...
 }:
 let
   forgejoSrv = config.services.forgejo.settings.server;
 
   drive = import ./constants/drive.nix;
+  cfd = import ./constants/cloudflared.nix;
   constants = import ./constants/forgejo.nix;
 in
 {
   services = {
     cloudflared = {
-      enable = true;
-      tunnels."43d5048d-84d0-46b5-9029-16906ec0cd1a" = {
-        credentialsFile = "/etc/cloudflared/forgejo-cred.json";
-        default = "http_status:404";
+      tunnels."${cfd.tunnelId}" = {
         ingress = {
-          "forge.${domain.apex}" = "http://localhost"; # pointing to nginx
-          "ssh.${domain.apex}" = "ssh://localhost:${toString constants.sshPort}";
+          "forge.${cfd.domainApex}" = "http://localhost"; # pointing to nginx
+          "ssh.${cfd.domainApex}" = "ssh://localhost:${toString constants.sshPort}";
         };
-
       };
     };
 
@@ -105,7 +101,7 @@ in
       lfs.enable = true; # by default, large files go to {stateDir}/data/lfs
       settings = {
         server = {
-          DOMAIN = "forge.${domain.apex}";
+          DOMAIN = "forge.${cfd.domainApex}";
           ROOT_URL = "https://${forgejoSrv.DOMAIN}/";
           HTTP_PORT = constants.port;
 
