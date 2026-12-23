@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   config,
   ...
@@ -21,14 +20,14 @@ in
     cloudflared = {
       tunnels."${cfd.tunnelId}" = {
         ingress = {
-          "forge.${cfd.domainApex}" = "http://localhost"; # pointing to nginx
+          "${constants.subdomain}.${cfd.domainApex}" = "http://localhost"; # pointing to nginx
           "ssh.${cfd.domainApex}" = "ssh://localhost:${toString constants.sshPort}";
         };
       };
     };
 
     nginx = {
-      virtualHosts.${forgejoSrv.DOMAIN} = {
+      virtualHosts."${constants.subdomain}.${cfd.domainApex}" = {
         # cloudflares gonna do TLS
         listen = [
           {
@@ -48,7 +47,7 @@ in
         settings = {
           BIND_NETWORK = "tcp";
           BIND = "localhost:${toString constants.anubisPort}";
-          TARGET = "http://localhost:${toString forgejoSrv.HTTP_PORT}";
+          TARGET = "http://localhost:${toString constants.port}";
           CUSTOM_REAL_IP_HEADER = "CF-Connecting-IP"; # using with cloudflare tunnel
           COOKIE_EXPIRATION_TIME = "12h";
         };
@@ -104,7 +103,7 @@ in
       lfs.enable = true; # by default, large files go to {stateDir}/data/lfs
       settings = {
         server = {
-          DOMAIN = "forge.${cfd.domainApex}";
+          DOMAIN = "${constants.subdomain}.${cfd.domainApex}";
           ROOT_URL = "https://${forgejoSrv.DOMAIN}/";
           HTTP_PORT = constants.port;
 
@@ -135,16 +134,6 @@ in
     postgresql = {
       enable = true;
       package = pkgs.postgresql_17;
-    };
-  };
-
-  # cf tunnel keeps trying to start before local dns server (by dnsmasq)
-  systemd.services."cloudflared-tunnel-43d5048d-84d0-46b5-9029-16906ec0cd1a" = {
-    wants = lib.mkAfter [ "dnsmasq.service" ];
-    after = lib.mkAfter [ "dnsmasq.service" ];
-
-    serviceConfig = {
-      RestartSec = lib.mkForce "5";
     };
   };
 
