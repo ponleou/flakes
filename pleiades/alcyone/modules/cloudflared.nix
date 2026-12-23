@@ -2,7 +2,7 @@
   ...
 }:
 let
-  constants = import ./constants/cloudflared.nix;
+  constants = import ../constants/cloudflared.nix;
 in
 {
   services.cloudflared = {

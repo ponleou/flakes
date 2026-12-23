@@ -12,6 +12,11 @@ let
   constants = import ./constants/forgejo.nix;
 in
 {
+  imports = [
+    ./modules/cloudflared.nix
+    ./modules/nginx.nix
+  ];
+
   services = {
     cloudflared = {
       tunnels."${cfd.tunnelId}" = {
@@ -23,8 +28,6 @@ in
     };
 
     nginx = {
-      enable = true;
-      recommendedProxySettings = true;
       virtualHosts.${forgejoSrv.DOMAIN} = {
         # cloudflares gonna do TLS
         listen = [

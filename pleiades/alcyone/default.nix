@@ -5,10 +5,8 @@
     ./networking.nix
     ./drive.nix
     ./misc.nix
-    # depends on cloudflared tunnels
-    ./cloudflared.nix
     ./forgejo.nix
-    ./smb.nix
+    ./fileshare.nix
   ];
 
   networking.hostName = "alcyone";
