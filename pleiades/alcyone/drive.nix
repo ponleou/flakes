@@ -1,6 +1,8 @@
 { config, ... }:
 let
   constants = import ./constants/drive.nix;
+  users = import ./constants/users.nix;
+  admin = users.admin;
 in
 {
   fileSystems = {
@@ -22,9 +24,10 @@ in
         "x-systemd.automount"
         "x-systemd.device-timeout=5s"
         "x-systemd.idle-timeout=60s"
-        "uid=${toString config.users.users.star.uid}"
-        "gid=${toString config.users.groups.users.gid}"
-        "umask=022"
+        "uid=${toString config.users.users.${admin.name}.uid}"
+        "gid=${toString config.users.groups.${admin.group}.gid}"
+        "dmask=022"
+        "fmask=0133"
       ];
     };
   };
