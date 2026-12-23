@@ -4,8 +4,9 @@ let
   admin = constants.admin;
 in
 {
-  users.${admin.group}.${admin.name} = {
+  users.users.${admin.name} = {
     isNormalUser = true;
+    group = "${admin.group}";
     extraGroups = [
       "networkmanager"
       "wheel"
