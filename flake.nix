@@ -13,12 +13,15 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+
+    copyparty.url = "github:9001/copyparty";
   };
 
   outputs =
     {
       nixpkgs,
       nixos-raspberrypi,
+      copyparty,
       ...
     }@inputs:
     {
@@ -29,6 +32,7 @@
           pubkeys = (import ./constants/pubkeys.nix).pleiades;
         };
         modules = [
+          copyparty.nixosModules.default
           ./modules/rpi4
           ./pleiades/alcyone
           { system.stateVersion = "26.11"; }
