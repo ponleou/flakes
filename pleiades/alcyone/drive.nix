@@ -2,7 +2,7 @@
 let
   constants = import ./constants/drive.nix;
   users = import ./constants/users.nix;
-  admin = users.admin;
+  groups = users.groups;
 in
 {
   fileSystems = {
@@ -24,10 +24,10 @@ in
         "x-systemd.automount"
         "x-systemd.device-timeout=5s"
         "x-systemd.idle-timeout=60s"
-        "uid=${toString config.users.users.${admin.name}.uid}"
-        "gid=${toString config.users.groups.${admin.group}.gid}"
-        "dmask=022"
-        "fmask=0133"
+        "uid=${toString config.users.users.${users.admin.name}.uid}"
+        "gid=${toString config.users.groups.${groups.store.name}.gid}" # drive is shared between the group (see d and f mask below)
+        "dmask=002"
+        "fmask=0113"
       ];
     };
   };
