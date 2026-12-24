@@ -138,9 +138,15 @@ in
   };
 
   systemd.tmpfiles.rules = [
+    # cleanup
+    "R '${config.services.forgejo.customDir}/public/assets/css' - - - - -"
+    "R '${config.services.forgejo.customDir}/public/assets' - - - - -"
+    "R '${config.services.forgejo.customDir}/public' - - - - -"
+    "R '${config.services.forgejo.customDir}/templates' - - - - -"
+    # copying public
     "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
     "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
-    "C+ '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - ${./static/forgejo/css}"
-    "C+ '${config.services.forgejo.customDir}/templates' - forgejo forgejo - ${./static/forgejo/templates}"
+    "C+ '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - ${./public/forgejo/css}"
+    "C+ '${config.services.forgejo.customDir}/templates' - forgejo forgejo - ${./public/forgejo/templates}"
   ];
 }
