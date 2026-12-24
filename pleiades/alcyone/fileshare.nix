@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 let
   constants = import ./constants/fileshare.nix;
   drive = import ./constants/drive.nix;
@@ -36,7 +36,7 @@ in
       };
     };
 
-    # tunnelled copyparty
+    # tunneled copyparty
     copyparty = {
       enable = true;
       user = "copyparty";
@@ -48,6 +48,13 @@ in
         xf-proto = "x-cf-proto"; # NOTE: value is passed by nginx settings (read nginx below)
         rproxy = 1;
         ah-alg = "argon2";
+
+        no-sb-md = true; # WARN: might be dangerous but it allows readme gifs to render in preview
+        ui-nosrvi = true; # hides the header sth sth blocking
+        html-head = "<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'>";
+        js-browser = "/static/public/white-gold.js"; # its a url hosted from the static volume
+        css-browser = "/static/public/white-gold-catppuccin.css"; # its a url hosted from the static volume
+        # NOTE: if you want to change accent, change it directly in the css file in --ACCENT_NAME
       };
       accounts = {
         ${admin.name}.passwordFile = "/etc/copyparty/${admin.name}_password"; # TODO: set password (and check copyparty logs for the hashed password to replace)
@@ -57,6 +64,12 @@ in
           path = "/${drive.root}/${drive.storage}";
           access = {
             A = "${admin.name}";
+          };
+        };
+        "/static/public" = {
+          path = "/${drive.root}/${drive.storage}/.copyparty/public";
+          access = {
+            r = "*";
           };
         };
       };
@@ -91,7 +104,7 @@ in
           BIND = "localhost:${toString constants.anubisPort}";
           TARGET = "http://localhost:${toString constants.copypartyPort}";
           CUSTOM_REAL_IP_HEADER = "CF-Connecting-IP"; # using with cloudflare tunnel
-          COOKIE_EXPIRATION_TIME = "12h";
+          COOKIE_EXPIRATION_TIME = "1h";
         };
         policy = {
           useDefaultBotRules = true;
@@ -107,4 +120,15 @@ in
       };
     };
   };
+
+  # clear the directory and recreate the public files again (the directory can be touched by users, so reset on rebuild)
+  # WARN should this use volumes."/static/public".path instead?
+  systemd.tmpfiles.rules = [
+    # cleanup
+    "R '${config.services.copyparty.volumes."/".path}/.copyparty/public' - - - - -"
+    "R '${config.services.copyparty.volumes."/".path}/.copyparty' - - - - -"
+    # copying public
+    "d '${config.services.copyparty.volumes."/".path}/.copyparty' - - - - -"
+    "C+ '${config.services.copyparty.volumes."/".path}/.copyparty/public' - - - - ${./public/copyparty}"
+  ];
 }

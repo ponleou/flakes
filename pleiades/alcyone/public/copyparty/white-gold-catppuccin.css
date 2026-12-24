@@ -1,0 +1,777 @@
+/* ============================================================
+   copyparty custom theme: warm monochrome professional
+   zinc greys + warm white-gold accent
+   emoji → Font Awesome replacements
+
+   Usage:
+     copyparty \
+       --html-head '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">' \
+       --js-browser /path/to/white-gold.js \
+       --css-browser /path/to/white-gold.css
+   ============================================================ */
+
+/* =====================================================
+   COLOR SCHEME: Zinc + Warm White-Gold accent
+   Accent palette:
+     gold-100  #f5e6c8  (lightest hover)
+     gold-200  #e2c792  (primary accent)
+     gold-300  #c9a96c  (borders, active)
+     gold-400  #a8884d  (muted/dark)
+     gold-500  #8a6d35  (subtle)
+   ===================================================== */
+
+/* ============================================================
+   Original theme is white-gold
+   Colors modified to Catppuccin Mocha by ponleou,
+   adapted from https://github.com/elouangrimm/copyparty-catppuccin (MIT License)
+   ============================================================ */
+
+html#ht_brw,
+html#ht_brw.a, html#ht_brw.az, html#ht_brw.ay,
+html#ht_brw.b, html#ht_brw.bz, html#ht_brw.by,
+html#ht_brw.c, html#ht_brw.cz, html#ht_brw.cy,
+html#ht_brw.d, html#ht_brw.dz, html#ht_brw.dy,
+html#ht_brw.e, html#ht_brw.ez, html#ht_brw.ey,
+html#ht_brw.y, html#ht_brw.z {
+
+    --ACCENT_NAME: var(--ROSEWATER);
+    --ROSEWATER: #f5e0dc;
+    --FLAMINGO: #f2cdcd;
+    --PINK: #f5c2e7;
+    --MAUVE: #cba6f7;
+    --RED: #f38ba8;
+    --MAROON: #eba0ac;
+    --PEACH: #fab387;
+    --YELLOW: #f9e2af;
+    --GREEN: #a6e3a1;
+    --TEAL: #94e2d5;
+    --SKY: #89dceb;
+    --SAPPHIRE: #74c7ec;
+    --BLUE: #89b4fa;
+    --LAVENDER: #b4befe;
+
+    /* --- Text --- */
+    --fg: #cdd6f4;                  /* text */
+    --fg-max: #f5e0dc;              /* rosewater */
+    --fg2-max: #f2cdcd;             /* flamingo */
+    --fg-weak: #a6adc8;             /* subtext0 */
+
+    /* --- Backgrounds --- */
+    --bg-max: #11111b;              /* crust */
+    --bg-d3: #11111b;               /* crust */
+    --bg-d2: #11111b;               /* crust */
+    --bg-d1: #181825;               /* mantle */
+    --bg: #1e1e2e;                  /* base */
+    --bgg: var(--bg);
+    --bg-u1: #181825;               /* mantle */
+    --bg-u2: #313244;               /* surface0 */
+    --bg-u3: #313244;               /* surface0 */
+    --bg-u4: #45475a;               /* surface1 */
+    --bg-u5: #585b70;               /* surface2 */
+    --bg-u6: #6c7086;               /* surface3 */
+
+    /* --- Accent (from --ACCENT_NAME) --- */
+    --a: var(--ctp-accent);         /* accent: links, icons, labels */
+    --a-b: var(--ctp-accent-alt);   /* accent-alt: borders, active underline */
+    --a-hil: var(--ctp-accent-hi);  /* accent-hi: hover highlight */
+    --a-dark: #cba6f7;              /* mauve */
+    --a-gray: #6c7086;              /* surface3 */
+    --a-h-bg: color-mix(in srgb, var(--ctp-accent) 14%, transparent);
+
+    /* --- Alternating / highlight --- */
+    --tab-alt: var(--ctp-accent);   /* accent */
+    --row-alt: #181825;             /* mantle */
+
+    /* --- Scrollbar --- */
+    --scroll: #b4befe;              /* lavender */
+
+    /* --- Selection --- */
+    --sel-fg: #11111b;              /* crust */
+    --sel-bg: #b4befe;              /* lavender */
+
+    /* --- Buttons --- */
+    --btn-fg: var(--a);             /* accent: default text */
+    --btn-bg: color-mix(in srgb, var(--ctp-accent) 14%, transparent);
+    --btn-h-fg: var(--a-hil);       /* accent-hi: hover text */
+    --btn-h-bg: #45475a;            /* surface1 */
+    --btn-1-fg: var(--ctp-accent-ink);   /* crust: dark text on accent */
+    --btn-1-bg: var(--ctp-accent);       /* accent: toggled-on bg */
+    --btn-1h-fg: var(--ctp-accent-ink);
+    --btn-1h-bg: var(--ctp-accent-alt);  /* accent-alt: toggled-on hover */
+    --chk-fg: var(--ctp-accent);    /* accent */
+    --txt-sh: #11111b;              /* crust */
+    --txt-bg: rgba(17,17,27, 0.35);
+
+    /* --- Button borders & shadows --- */
+    /* --btn-bb: 1px solid #3f3f46; */
+    /* --btn-bs: 0 0 0.2em rgba(0, 0, 0, 0.2); */
+    /* --btn-h-bs: 0 0 0.4em rgba(226, 199, 146, 0.15); */
+    /* --btn-h-bb: 1px solid #8a6d35; */
+    /* --btn-1-bb: 1px solid #c9a96c; */
+    /* --btn-1-bs: 0 0 0.3em rgba(226, 199, 146, 0.2); */
+    /* --btn-1h-bs: 0 0 0.4em rgba(226, 199, 146, 0.25); */
+    /* --btn-1h-bb: 1px solid #e2c792; */
+
+    /* --- Toolbar active --- */
+    --op-aa-fg: var(--ctp-accent);  /* accent */
+    --op-aa-bg: #11111b;            /* crust */
+    --op-a-sh: rgba(17,17,27, 0.7);
+    /* --op-aa-sh: 0 0 0.3em rgba(226, 199, 146, 0.15) inset; */
+
+    /* --- Upload panel --- */
+    --u2-btn-b1: #7f849c;           /* overlay2 */
+    --u2-sbtn-b1: #f9e2af;          /* yellow */
+    --u2-txt-bg: #45475a;           /* surface1 */
+    --u2-tab-bg: linear-gradient(to bottom, #1e1e2e, #181825);
+    --u2-tab-b1: #585b70;           /* surface2 */
+    --u2-tab-1-fg: #cdd6f4;         /* text */
+    --u2-tab-1-bg: linear-gradient(to bottom, #313244, #1e1e2e 80%);
+    --u2-tab-1-b1: var(--ctp-accent);
+    --u2-tab-1-b2: var(--ctp-accent-alt);
+    --u2-tab-1-sh: #11111b;         /* crust */
+    --u2-b-fg: #11111b;             /* crust */
+    --u2-b1-bg: #cba6f7;            /* mauve — primary action */
+    --u2-b2-bg: #fab387;            /* peach — secondary action */
+    --u2-inf-bg: #74c7ec;           /* sapphire — info */
+    --u2-inf-b1: #89dceb;           /* sky */
+    --u2-ok-bg: #a6e3a1;            /* green — success */
+    --u2-ok-b1: #94e2d5;            /* teal */
+    --u2-err-bg: #f38ba8;           /* red — error */
+    --u2-err-b1: #eba0ac;           /* maroon */
+    --ud-b1: #6c7086;               /* surface3 */
+
+    /* --- Sort indicators --- */
+    --sort-1: #f9e2af;              /* yellow */
+    --sort-2: var(--ctp-accent);    /* accent */
+
+    /* --- File sizes (grey gradient, larger = brighter) --- */
+    --sz-b: #7f849c;                /* overlay2: bytes */
+    --sz-k: #94e2d5;                /* teal: KB */
+    --sz-m: #f5c2e7;                /* pink: MB */
+    --sz-g: #f9e2af;                /* yellow: GB (stands out) */
+    --sz-t: #f9e2af;                /* yellow: TB */
+    --sz-p: #f9e2af;
+
+    /* --- Server info --- */
+    --srv-1: #7f849c;               /* overlay2 */
+    --srv-2: #fab387;               /* peach */
+    --srv-3: #f5c2e7;               /* pink */
+    --srv-3b: rgba(245,194,231, 0.55);
+
+    /* --- Tree / sidebar --- */
+    --tree-bg: #181825;             /* mantle */
+
+    /* --- Grid view --- */
+    --g-play-bg: #f9e2af;          /* yellow */
+    --g-play-b1: #fab387;          /* peach */
+    --g-play-b2: #f5c2e7;          /* pink */
+    --g-play-sh: #eba0ac;          /* maroon */
+    --g-sel-fg: #11111b;           /* crust */
+    --g-sel-bg: var(--ctp-accent);
+    --g-sel-b1: #b4befe;           /* lavender */
+    --g-sel-sh: #7f849c;           /* overlay2 */
+    --g-fsel-bg: var(--ctp-accent-alt);
+    --g-fsel-b1: #f5e0dc;          /* rosewater */
+    --g-fsel-ts: #11111b;          /* crust */
+    --g-dfg: #eba0ac;              /* maroon */
+    --g-fg: #89dceb;               /* sky */
+    --g-bg: #313244;               /* surface0 */
+    --g-b1: #45475a;               /* surface1 */
+    --g-b2: #585b70;               /* surface2 */
+    --g-g1: #313244;               /* surface0 */
+    --g-g2: #585b70;               /* surface2 */
+    --g-f-bg: #45475a;             /* surface1 */
+    --g-f-b1: #6c7086;             /* surface3 */
+    --g-f-fg: #f5e0dc;             /* rosewater */
+    --g-sh: rgba(17,17,27, 0.35);
+
+    /* --- File list --- */
+    --f-sh1: 0.25;
+    --f-sh2: 0.08;
+    --f-sh3: 0.18;
+    --f-h-b1: #585b70;             /* surface2 */
+    --f-play-bg: #f9e2af;          /* yellow */
+    --f-play-fg: #11111b;          /* crust */
+    --f-sel-sh: #f9e2af;           /* yellow */
+    --f-gray: #7f849c;             /* overlay2 */
+
+    --fm-off: #f5c2e7;             /* pink */
+    --mp-sh: #11111b;              /* crust */
+    --mp-b-bg: rgba(17,17,27, 0.35);
+
+    /* --- Errors (keep semantic colors) --- */
+    --err-fg: #11111b;             /* crust */
+    --err-bg: #f38ba8;             /* red */
+    --err-b1: #eba0ac;             /* maroon */
+    --err-ts: #11111b;             /* crust */
+
+    --ctp-accent: var(--ACCENT_NAME);
+    --ctp-accent-alt: var(--ACCENT_NAME);
+    --ctp-accent-hi: var(--ACCENT_NAME);
+    --ctp-accent-ink: #11111b;
+}
+
+
+/* =====================================================
+   FOCUS STATES — override hardcoded #fc0 in ui.css
+   ===================================================== */
+
+*:focus,
+*:focus+label,
+#pctl *:focus,
+.btn:focus {
+    box-shadow: 0 .1em .2em color-mix(in srgb, var(--ctp-accent) 30%, transparent) inset;
+    outline: var(--ctp-accent) solid .1em;
+}
+
+
+/* =====================================================
+   ROW HOVER & FILE LIST POLISH
+   ===================================================== */
+
+/* enhanced row hover with warm tint */
+#files tbody tr:hover td,
+#files tbody tr:hover td+td {
+    background: #181825;
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ctp-accent) 10%, transparent) inset,
+                0 -1px 0 color-mix(in srgb, var(--ctp-accent) 10%, transparent) inset;
+}
+
+/* filenames brighter than metadata */
+#files tbody td:first-child a {
+    color: #f5e0dc;
+}
+#files tbody td:first-child a:hover {
+    color: var(--ctp-accent-hi);
+}
+
+/* dates and metadata slightly dimmer */
+#files tbody td:last-child {
+    color: #a6adc8;
+}
+
+/* toolbar stands out from background */
+#ops {
+    background: #181825;
+    border-bottom: 1px solid #45475a;
+}
+
+
+/* =====================================================
+   GLOBAL: FA icon defaults inside copyparty elements
+   ===================================================== */
+
+i.fa-solid {
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* prevent #path i chevron styles from hitting FA icons */
+#path i.fa-solid,
+#treeh i.fa-solid,
+#op_cfg i.fa-solid,
+#op_up2k i.fa-solid,
+#op_player i.fa-solid,
+#wtoggle i.fa-solid,
+#pctl i.fa-solid,
+.dropdesc i.fa-solid {
+    transform: none;
+    border: none;
+    background: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    display: inline;
+}
+
+
+/* =====================================================
+   TOP TOOLBAR (#ops)
+   ===================================================== */
+
+#ops {
+    display: flex;
+    align-items: stretch;
+    gap: 0.2em;
+    padding: 0.4em 0.6em;
+}
+
+#ops a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4em 0.65em;
+    min-width: 3.2em;
+    border-radius: 0.3em;
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+    color: var(--a);
+    gap: 0.15em;
+}
+#ops a:hover {
+    background: var(--bg-u3);
+    color: var(--a-hil);
+}
+#ops a.act {
+    background: var(--op-aa-bg);
+    color: var(--op-aa-fg);
+    border-radius: 0.3em 0.3em 0 0;
+    border-bottom: 2px solid var(--a-b);
+}
+#ops a i.fa-solid {
+    font-size: 1.1rem;
+}
+#ops a .toolbar-label {
+    font-family: var(--font-main);
+    font-size: 0.6rem;
+    opacity: 0.7;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+}
+#ops a svg {
+    display: none;
+}
+
+/* hide close button */
+#opa_x {
+    display: none;
+}
+/* settings pushed right */
+#opa_cfg {
+    margin-left: auto;
+}
+
+@media (max-width: 50em) {
+    #ops a .toolbar-label { display: none; }
+    #ops a { min-width: 2.2em; padding: 0.4em; }
+}
+@media (max-width: 35em) {
+    #ops { gap: 0; padding: 0.3em; }
+    #ops a { min-width: 1.8em; padding: 0.3em; }
+}
+
+
+/* =====================================================
+   BREADCRUMB / PATH BAR (#path)
+   ===================================================== */
+
+#entree i.fa-solid {
+    font-size: 1.2em;
+}
+
+#path span {
+    opacity: 0.4;
+}
+
+
+/* =====================================================
+   SIDEBAR / NAVPANE (#treeh)
+   ===================================================== */
+
+#treeh a i.fa-solid {
+    font-size: 0.85em;
+}
+#treeh a {
+    transition: color 0.15s;
+}
+#treeh a:hover {
+    color: var(--a-hil);
+}
+
+
+/* =====================================================
+   BOTTOM BAR / WIDGET (#wtoggle)
+   ===================================================== */
+
+#wtoggle a i.fa-solid {
+    font-size: 0.9em;
+    margin-right: 0.15em;
+}
+#wtoggle a {
+    transition: color 0.15s, background 0.15s;
+}
+#wtoggle a:hover {
+    color: var(--a-hil);
+}
+
+
+/* =====================================================
+   MEDIA PLAYER CONTROLS (#pctl)
+   ===================================================== */
+
+#pctl a i.fa-solid {
+    font-size: 1em;
+}
+#pctl a {
+    transition: color 0.15s;
+}
+#pctl a:hover {
+    color: var(--a-hil);
+}
+
+
+/* =====================================================
+   SETTINGS PANEL (op_cfg)
+   ===================================================== */
+
+#op_cfg .tgl.btn i.fa-solid {
+    font-size: 0.85em;
+    margin-right: 0.2em;
+}
+
+
+/* =====================================================
+   UPLOAD PANEL (op_up2k)
+   ===================================================== */
+
+#u2conf label i.fa-solid {
+    font-size: 1.4em;
+    color: var(--a);
+}
+
+/* overwrite mode button */
+label[for="u2ow"] i.fa-solid {
+    font-size: 1.4em;
+}
+
+#upnag i.fa-solid,
+#upsfx i.fa-solid {
+    font-size: 0.9em;
+}
+
+/* drop zone FA icons */
+.dropdesc i.fa-solid {
+    font-size: 1em;
+    margin: 0 0.2em;
+}
+
+
+/* =====================================================
+   PLAYER PANEL (op_player)
+   ===================================================== */
+
+#op_player .tgl.btn i.fa-solid,
+#op_player a i.fa-solid {
+    font-size: 0.85em;
+    margin-right: 0.15em;
+}
+
+
+/* =====================================================
+   SUBMENU FORM ICONS (mkdir, new file, message)
+   ===================================================== */
+
+.form-icon i.fa-solid {
+    font-size: 1.1em;
+    margin-right: 0.3em;
+    opacity: 0.8;
+}
+
+
+/* =====================================================
+   UPLOAD BUTTON SPINNER (#u2bm)
+   ===================================================== */
+
+#u2bm i.fa-solid {
+    font-size: 1.5em;
+    margin-right: 0.3em;
+}
+
+
+/* =====================================================
+   SEARCH LABEL
+   ===================================================== */
+
+label[for="fsearch"] i.fa-solid {
+    font-size: 1em;
+}
+
+
+/* =====================================================
+   #1 — BOTTOM ACTION BAR (unified style)
+   ===================================================== */
+
+/* bottom bar container — cleaner background */
+#wtoggle,
+#widgeti {
+    background: #181825;
+}
+
+/* make the toggle bar more visible with top border */
+#wtoggle {
+    border-radius: 0.4em 0 0 0;
+    box-shadow: 0 -1px 0 color-mix(in srgb, var(--ctp-accent) 10%, transparent);
+}
+
+/* unified button style for bottom bar actions */
+#wtoggle a,
+#wfm a,
+#wzip a {
+    padding: 0.15em 0.35em;
+    border-radius: 0.2em;
+    transition: color 0.15s, background 0.15s;
+}
+#wtoggle a:hover,
+#wfm a:hover,
+#wzip a:hover {
+    background: color-mix(in srgb, var(--ctp-accent) 10%, transparent);
+    color: var(--ctp-accent-hi);
+}
+
+/* bottom bar label text */
+#wfm span,
+#wzip span {
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+/* footer navigation (control-panel / prev / up / next) */
+#wfp {
+    padding: 1.2em 0;
+    margin-top: 1em;
+    border-top: 1px solid #313244;
+    text-align: center;
+}
+#wfp a {
+    padding: 0.4em 0.8em;
+    border-radius: 0.3em;
+    transition: background 0.15s, color 0.15s;
+    color: var(--a);
+}
+#wfp a:hover {
+    background: #313244;
+    color: var(--ctp-accent-hi);
+}
+/* divider between control-panel and prev/up/next */
+#goh+span {
+    color: #6c7086;
+    border-left-color: #45475a;
+}
+#goh+span a {
+    color: #a6adc8;
+}
+#goh+span a:hover {
+    color: var(--ctp-accent-hi);
+}
+
+
+/* =====================================================
+   #2 — TABLE ROW SPACING & SEPARATORS
+   ===================================================== */
+
+/* more breathing room in cells */
+#files td {
+    padding: 0.45em 0.7em;
+}
+#files thead th {
+    padding: 0.5em 0.7em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    color: #a6adc8;
+    border-bottom: 1px solid #45475a;
+}
+
+/* sort indicators — FA solid arrows instead of ⌄/⌃ */
+.s0:after,
+.s1:after {
+    content: '\f0d7';              /* fa-caret-down */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.65em;
+    margin-left: 0.35em;
+    vertical-align: middle;
+}
+.s0r:after,
+.s1r:after {
+    content: '\f0d8';              /* fa-caret-up */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.65em;
+    margin-left: 0.35em;
+    vertical-align: middle;
+}
+.s0:after,
+.s0r:after {
+    color: var(--ctp-accent);         /* accent — primary sort */
+}
+.s1:after,
+.s1r:after {
+    color: var(--ctp-accent);         /* accent — secondary sort */
+}
+
+/* subtle row separators */
+#files tbody tr td {
+    border-bottom: 1px solid rgba(69, 71, 90, 0.4);
+}
+
+/* softer alternating rows */
+#files tr:nth-child(2n) td {
+    background: #181825;
+}
+
+/* column separators — lighter */
+#files td+td {
+    box-shadow: 1px 0 0 0 rgba(69, 71, 90, 0.4) inset;
+}
+#files tr:nth-child(2n+1) td+td {
+    box-shadow: 1px 0 0 0 rgba(69, 71, 90, 0.4) inset;
+}
+
+
+/* =====================================================
+   #3 — SIDEBAR POLISH
+   ===================================================== */
+
+/* sidebar header — cleaner */
+#treeh {
+    background: #181825;
+    border-bottom: 1px solid #313244;
+    padding: 0 0.3em;
+}
+
+/* tree control buttons — uniform style */
+#treeh a.btn {
+    font-size: 1em;
+    padding: 0.1em 0.4em;
+    border-radius: 0.2em;
+    color: #a6adc8;
+    transition: color 0.15s, background 0.15s;
+}
+#treeh a.btn:hover {
+    color: var(--ctp-accent-hi);
+    background: color-mix(in srgb, var(--ctp-accent) 8%, transparent);
+}
+
+/* active toggle in sidebar */
+#treeh a.tgl.btn.on {
+    color: var(--ctp-accent-ink);
+    background: var(--ctp-accent);
+}
+
+/* tree links */
+#tree ul a {
+    transition: color 0.15s;
+}
+#tree ul a:hover {
+    color: var(--ctp-accent-hi);
+}
+
+/* highlighted / current folder — subtle instead of solid gold */
+#tree ul a.hl {
+    color: var(--ctp-accent-hi);
+    background: color-mix(in srgb, var(--ctp-accent) 15%, transparent);
+    text-shadow: none;
+}
+
+/* sidebar background */
+#tree {
+    background: #1e1e2e;
+}
+
+/* [root] input — remove dated border */
+#treeul input,
+#treepar input {
+    background: transparent;
+    border: 1px solid #45475a;
+    border-radius: 0.2em;
+    color: var(--ctp-accent);
+    padding: 0.15em 0.3em;
+}
+#treeul input:focus,
+#treepar input:focus {
+    border-color: var(--ctp-accent);
+    outline: none;
+}
+
+/* expand/collapse markers — use disclosure style */
+.ntree a:first-child {
+    color: #6c7086;
+    transition: color 0.15s;
+}
+.ntree a:first-child:hover {
+    color: #a6adc8;
+}
+
+
+/* =====================================================
+   #4 — README CARD
+   ===================================================== */
+
+#epi.logue.mdo {
+    border: 1px solid #45475a;
+    border-radius: 0.5em;
+    padding: 1.5em 2em;
+    margin-top: 2em;
+    background: #313244;
+}
+
+/* README.md label */
+#epi.logue.mdo:before {
+    color: #7f849c;
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: -2.5em;
+    margin-bottom: 0.5em;
+    padding: 0.2em 0.6em;
+    background: #313244;
+    display: inline-block;
+    position: relative;
+    top: -0.5em;
+}
+
+/* README content typography */
+#epi.logue.mdo .mdo {
+    color: #cdd6f4;
+    line-height: 1.7em;
+}
+
+
+/* =====================================================
+   #6 — HEADER BAR (server info + account)
+   ===================================================== */
+
+/* server info bar — better spacing */
+#srv_info {
+    font-size: 0.75em;
+    color: #7f849c;
+    letter-spacing: 0.02em;
+}
+#srv_info span {
+    color: #a6adc8;
+}
+
+/* account/permissions bar */
+#acc_info {
+    font-size: 0.75em;
+}
+#acc_info > span:not([id]) {
+    color: #7f849c;
+    letter-spacing: 0.02em;
+}
+
+/* logout link */
+#blogout {
+    color: var(--ctp-accent);
+    transition: color 0.15s;
+}
+#blogout:hover {
+    color: var(--ctp-accent-hi);
+}
+
+/* permissions label — subtle badge style */
+#acc_info span.warn {
+    color: var(--ctp-accent);
+    border-bottom-color: color-mix(in srgb, var(--ctp-accent) 30%, transparent);
+}
+
+/* add a subtle bottom border to the header area */
+#srv_info,
+#acc_info {
+    padding-bottom: 0.4em;
+}
